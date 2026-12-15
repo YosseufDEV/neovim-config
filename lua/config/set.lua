@@ -4,6 +4,8 @@ vim.api.nvim_set_hl(0, "LineNr", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "CursorLineNr", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "SignColumn", { bg = "NONE" })
 
+vim.keymap.set('n', '<C-a>', '<C-w>', { remap = true });
+
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
@@ -22,8 +24,6 @@ vim.opt.undofile = true
 
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
-
-vim.opt.termguicolors = true
 
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"

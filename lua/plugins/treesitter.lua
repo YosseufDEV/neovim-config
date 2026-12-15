@@ -1,7 +1,7 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
 	lazy = false,
-	branch = "master",
+	branch = "main",
 	version = false,
 	build = ":TSUpdate",
 	event = { "BufReadPost", "BufNewFile", "BufWritePre", "VeryLazy" },
@@ -11,9 +11,6 @@ return {
 		highlight = {
 			enable = true,
         },
-		ensure_installed = { "svelte", "typescript", "javascript", "html", "css" },
+		ensure_installed = { "svelte", "typescript", "javascript", "css" },
 	},
-    config = function(_, opts)
-        require("nvim-treesitter.configs").setup(opts)
-    end,
 }

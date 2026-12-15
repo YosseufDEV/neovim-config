@@ -1,8 +1,9 @@
 return {
-    'nvim-telescope/telescope.nvim', tag = '0.1.8',
--- or                              , branch = '0.1.x',
+    'nvim-telescope/telescope.nvim', version = '*',
     dependencies = { 'nvim-lua/plenary.nvim', { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' } },
     config = function()
+        require('telescope').load_extension('harpoon')
+        require('telescope').load_extension('fzf')
 	    local builtin = require('telescope.builtin')
 
 		vim.keymap.set("n", "<space>fb", ":Telescope file_browser<CR>")
@@ -17,14 +18,15 @@ return {
 		vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
 		vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
         require('telescope').setup {
+            defaults = {
+                 file_ignore_patterns = { "node_modules", "dist", "build" },
+            },
             pickers = {
                 find_files = {
                     hidden = true
                 }
             }
         }
-        require('telescope').load_extension('harpoon')
-        require('telescope').load_extension('fzf')
     end
 }
 

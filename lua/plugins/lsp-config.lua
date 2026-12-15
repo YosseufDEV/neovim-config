@@ -1,38 +1,35 @@
 return {
     'neovim/nvim-lspconfig',
-    dependencies = { 'hrsh7th/nvim-cmp' },
-    config = function()
+    config = function(_, opts)
         vim.lsp.config("clangd", {
-            cmd= { "clangd", "--background-index"}
+            cmd = { "clangd", "--background-index" },
+            filetypes = {"c"}
         })
 
-        vim.lsp.enable("prismals")
 
-        local cmp = require("cmp")
-        vim.diagnostic.config({virtual_text = true, virtual_lines = { current_line = true } })
-        cmp.setup({
-            sources = {
-                { name = "nvim_lsp" }
-              },
-            mapping = cmp.mapping.preset.insert({
-                ['<C-p>'] = cmp.mapping.select_prev_item({behavior = 'select'}),
-                ['<C-n>'] = cmp.mapping.select_next_item({behavior = 'select'}),
+        vim.lsp.config('arduino_language_server', {
+          cmd = {
+            "arduino-language-server",
+            "-cli-config", vim.fn.expand("C:\\Users\\Yosseuf\\AppData\\Local\\Arduino15\\arduino-cli.yaml"), -- Update path if on Windows/macOS
+            "-cli", "arduino-cli",
+            "-clangd", "clangd",
+            "-fqbn", "esp32:esp32:esp32" -- Or your target board FQBN (e.g., arduino:avr:uno)
+          },
+          capabilities = {
+            textDocument = { semanticTokens = vim.NIL },
+            workspace = { semanticTokens = vim.NIL },
+          }
+        })
+        vim.lsp.enable('arduino_language_server')
 
-                -- `Enter` key to confirm completion
-                ['<CR>'] = cmp.mapping.confirm({select = false}),
 
-                -- Ctrl+Space to trigger completion menu
-                ['<C-Space>'] = cmp.mapping.complete(),
+        vim.lsp.enable("typescript-language-server")
 
-                -- Scroll up and down in the completion documentation
-                ['<C-u>'] = cmp.mapping.scroll_docs(-4),
-                ['<C-d>'] = cmp.mapping.scroll_docs(4),
-              }),
-              snippet = {
-                expand = function(args)
-                  vim.snippet.expand(args.body)
-                end,
-              }
-            })
+        vim.keymap.set('n', '<leader>gd', vim.lsp.buf.definition, { desc = 'Go to definition' })
+        vim.keymap.set('n', '<leader>gi', vim.lsp.buf.implementation, { desc = 'Go to implementation' })
+
+        vim.keymap.set('n', '<leader>pl', vim.diagnostic.open_float, { desc = 'Go to implementation' })
+
+        vim.diagnostic.config({ virtual_text = true })
     end
 }
